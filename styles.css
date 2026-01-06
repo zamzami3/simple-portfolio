@@ -1,0 +1,359 @@
+:root {
+    --bg1: #ffffff;
+    --bg2: #E0F7FA;
+    /* soft cyan */
+    --muted: #DDEBFF;
+    /* lavender blue */
+    --accent: #FF8E72;
+    /* coral/peach */
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --text: #23423A;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: Outfit, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Full-page background image (place file at `assets/bg.png` or change path)
+   A blurred, slightly scaled background sits behind content to mimic Figma blur effect. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background-image: url('assets/bg.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+    filter: blur(6px) saturate(120%);
+    opacity: 1;
+}
+
+/* soft sheen in the middle to imitate the pale stripe in the design */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    /* soften the bright center overlay so background image shows through more */
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 255, 255, 0) 100%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 28px;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.6));
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(36, 66, 58, 0.06);
+    backdrop-filter: blur(8px) saturate(120%);
+    position: relative;
+    z-index: 2;
+}
+
+.card+.card {
+    margin-top: 18px;
+}
+
+/* Entry animation: cards slide up and fade in when they enter viewport */
+.card {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: transform 460ms cubic-bezier(.2, .9, .2, 1), opacity 420ms ease;
+    will-change: transform, opacity;
+}
+
+.card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover elevation only after card is in view (avoids jump during initial animation) */
+.card.in-view:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 36px rgba(36, 66, 58, 0.12);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 30px;
+    margin-bottom: 22px
+}
+
+.hero-left {
+    max-width: 68%
+}
+
+.name {
+    margin: 0;
+    font-weight: 700;
+    font-size: 36px;
+    color: var(--accent)
+}
+
+.name span {
+    display: block;
+    font-weight: 300;
+    color: #222
+}
+
+.meta {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 8px 0;
+    display: flex;
+    gap: 14px;
+    color: #444
+}
+
+.meta li {
+    font-weight: 500
+}
+
+.contacts {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0 0;
+    color: #3c3c3c
+}
+
+.contacts li {
+    margin: 6px 0;
+    font-size: 14px
+}
+
+.avatar-wrap {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08)
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
+}
+
+.container {
+    display: block
+}
+
+.row {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start
+}
+
+.col {
+    flex: 1
+}
+
+.left {
+    flex: 1.1
+}
+
+.right {
+    flex: 0.9
+}
+
+.education .hero-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 12px 0
+}
+
+.lead {
+    font-size: 14px;
+    color: #314649
+}
+
+.projects .project-row {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0
+}
+
+.projects .project-row img {
+    width: 48%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.project-single .thumbs {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0
+}
+
+.project-single .thumbs img {
+    width: 48%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+/* Ensure images don't overflow their cards */
+.card img {
+    max-width: 100%;
+}
+
+/* Make project thumbnails stack on smaller screens */
+@media (max-width:600px) {
+
+    .projects .project-row img,
+    .project-single .thumbs img {
+        width: 100%;
+    }
+}
+
+.skills h2,
+.tools h2,
+.education h2,
+.projects h2,
+.project-single h2 {
+    color: var(--accent);
+    margin-top: 0
+}
+
+/* About Me heading matches coral accent */
+.about h2 {
+    color: var(--accent);
+}
+
+.skill-grid {
+    display: flex;
+    gap: 18px
+}
+
+.skill-grid ul {
+    list-style: disc;
+    margin: 6px 0 0 18px;
+    padding: 0
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.tool {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+    min-height: 48px;
+}
+
+.tool-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 4px 10px rgba(36, 66, 58, 0.06);
+}
+
+.footer-note {
+    margin-top: 18px;
+    text-align: center;
+    color: #587070
+}
+
+/* Footer should not be hidden by the card reveal animation */
+.card.footer-note {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Responsive */
+@media (max-width:900px) {
+    .row {
+        flex-direction: column
+    }
+
+    .hero {
+        flex-direction: row;
+        gap: 16px
+    }
+
+    .hero-left {
+        max-width: 60%
+    }
+
+    .avatar-wrap {
+        width: 110px;
+        height: 110px
+    }
+
+    .name {
+        font-size: 28px
+    }
+}
+
+@media (max-width:480px) {
+    .page {
+        margin: 12px;
+        padding: 16px
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px
+    }
+
+    .hero-right {
+        align-self: flex-end
+    }
+
+    .name {
+        font-size: 22px
+    }
+}
